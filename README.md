@@ -15,8 +15,8 @@ Docker Engine 24+ e Docker Compose v2 (`docker compose`, com espaço).
 ## Como rodar
 
 ```bash
-git clone <URL-DO-SEU-REPOSITORIO>
-cd guess_game
+git clone https://github.com/pdr-brnd/Guess_Game.git
+cd Guess_Game
 docker compose up -d --build
 docker compose ps          # todos "healthy"/"running"
 ```
@@ -52,11 +52,12 @@ Parar: `docker compose down` (mantém os dados). Apagar também o banco: `docker
 
 ## Atualização de componentes
 
-Todas as versões ficam no `.env`. Troque o valor e reaplique:
+Todas as versões ficam no `.env`. Troque o valor e reaplique. Exemplo, NGINX 1.27 -> 1.28:
+
+1. No `.env`, altere `NGINX_VERSION=1.27` para `NGINX_VERSION=1.28` (em qualquer editor).
+2. Reaplique:
 
 ```bash
-# exemplo: Postgres 16 -> 17 (ver observação abaixo), NGINX 1.27 -> 1.28
-sed -i 's/^NGINX_VERSION=.*/NGINX_VERSION=1.28/' .env
 docker compose up -d --build
 ```
 
